@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Справочник формул — 9 класс</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff;width:100%;margin-bottom:12px}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:15px;margin:3px 0;color:#17697F}
+.n{font-size:13px;color:#5b6b73}
+.tag{display:inline-block;font-size:12px;color:#17697F;background:#eef4f6;border-radius:6px;padding:1px 7px;margin-bottom:6px}</style></head>
+<body><header><h1>Справочник формул — 9 класс</h1><div class="sub">16 формул по алгебре, геометрии, физике и химии. Поиск по названию, фильтр по предмету.</div></header>
+<main><input id="search" placeholder="Поиск формулы…"><div class="tabs" id="tabs"></div><div id="list"></div></main>
+<script>
+var F=[["Алгебра","Квадратное уравнение","ax²+bx+c=0","x = (−b±√(b²−4ac))/(2a)","Дискриминант D=b²−4ac; при D<0 корней нет"],["Алгебра","Теорема Виета","x₁+x₂ = −b, x₁·x₂ = c","для приведённого x²+px+q=0: x₁+x₂=−p, x₁·x₂=q","Быстрый подбор корней"],["Алгебра","Формулы сокращённого умножения","(a±b)² = a²±2ab+b², a²−b²=(a−b)(a+b)","—","Квадрат суммы/разности, разность квадратов"],["Алгебра","Степени","aᵐ·aⁿ=aᵐ⁺ⁿ, (aᵐ)ⁿ=aᵐⁿ, a⁰=1","—","Свойства степеней"],["Геометрия","Теорема Пифагора","a²+b²=c²","в прямоугольном треугольнике","c — гипотенуза"],["Геометрия","Теорема косинусов","c²=a²+b²−2ab·cos γ","для любого треугольника","Обобщает Пифагора"],["Геометрия","Площадь треугольника","S=½ah, S=√(p(p−a)(p−b)(p−c))","p — полупериметр","Герон"],["Геометрия","Подобие","k=AB/A₁B₁, S₁/S₂=k²","отношение площадей = квадрат коэффициента",""],["Геометрия","Окружность","l=2πR, S=πR², l=αR (в радианах)","—","Длина и площадь круга"],["Физика","Второй закон Ньютона","F=ma","—","Ускорение пропорционально силе"],["Физика","Импульс","p=mv, J=F·t=Δp","—","Закон сохранения импульса"],["Физика","Работа и мощность","A=F·s·cos α, N=A/t","—","Джоуль, Ватт"],["Физика","Давление","p=F/S, ρgh (жидкость)","—","Па = Н/м²"],["Химия","Количество вещества","n=m/M=N/Nₐ","Nₐ=6,02·10²³","Моль — количествоstruct"],["Химия","Молярный объём","V=n·Vm, Vm=22,4 л/моль","при н.у.","Для газов"],["Химия","Массовая доля","ω=m(вещества)/m(раствора)·100%","—","Растворы"]];
+var cats=['Все'].concat(F.map(function(f){return f[0];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+var cur='Все',q='';
+var tabs=document.getElementById('tabs'),list=document.getElementById('list'),search=document.getElementById('search');
+function renderTabs(){tabs.innerHTML='';cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.className=(c===cur?'on':'');b.onclick=function(){cur=c;render();};tabs.appendChild(b);});}
+function render(){renderTabs();list.innerHTML='';var n=0;
+ F.forEach(function(f){if(cur!=='Все'&&f[0]!==cur)return;if(q&&!(f[1].toLowerCase().includes(q)||f[2].toLowerCase().includes(q)))return;n++;
+  var d=document.createElement('div');d.className='card';d.innerHTML='<span class="tag">'+f[0]+'</span><b>'+f[1]+'</b><div class="f">'+f[2]+'</div>'+(f[3]?'<div class="n">'+f[3]+'</div>':'')+(f[4]?'<div class="n">'+f[4]+'</div>':'');
+  list.appendChild(d);});
+ if(!n)list.innerHTML='<div class="n">Ничего не найдено.</div>';}
+search.oninput=function(){q=search.value.trim().toLowerCase();render();};
+render();
+</script></body></html>
